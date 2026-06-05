@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+
+output/
+pipeline.log
+
+.env
+
+.DS_Store
