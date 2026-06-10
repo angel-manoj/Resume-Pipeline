@@ -62,6 +62,19 @@ class ProjectEntry(BaseModel):
     description:       Optional[str] = None
     technologies_used: Optional[str] = None
 
+    @field_validator("description", "technologies_used", "project_name", mode="before")
+    @classmethod
+    def coerce_project_fields(cls, v):
+        if v is None:
+            return None
+        if isinstance(v, list):
+            # LLM sometimes returns description as a list of strings
+            return " ".join(str(i) for i in v if i) or None
+        if isinstance(v, (int, float)):
+            return str(v)
+        v = str(v).strip()
+        return v if v and v.lower() not in ("null","none","n/a","") else None
+
 
 class CertificationEntry(BaseModel):
     certification_name:   Optional[str] = None
